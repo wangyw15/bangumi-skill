@@ -1,0 +1,11 @@
+[project]
+name = "bangumi-sql"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "httpx>=0.28.1",
+    "ruff>=0.15.11",
+    "tqdm>=4.67.3",
+]
