@@ -63,7 +63,10 @@ class BangumiArchive:
         
         # 更改后缀
         for i in extracted_path.glob("*.jsonlines"):
-            i.rename(i.parent.resolve() / (i.stem + ".jsonl"))
+            target_name = i.parent.resolve() / (i.stem + ".jsonl")
+            if target_name.exists():
+                target_name.unlink()
+            i.rename(target_name)
 
         # 保存版本信息
         with (self.archive_path / "version.json").open("w", encoding="utf-8") as f:
@@ -81,7 +84,7 @@ class BangumiArchive:
 
 async def main():
     archive = BangumiArchive("http://localhost:7890")
-    # await archive.download_archive()
+    await archive.download_archive()
     archive.generate_duckdb_script()
 
 
